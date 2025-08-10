@@ -1,0 +1,35 @@
+todo_id:
+  type: string
+  description: Unique identifier for the todo item
+todo:
+  type: object
+  required:
+    - title
+  properties:
+    id:
+      $ref: "#/todo_id"
+    title:
+      type: string
+    description:
+      type: string
+    due_date:
+      type: string
+      description: ISO 8601 date format
+    completed:
+      type: boolean
+todo_surface:
+  type: object
+  properties:
+    id:
+      $ref: "#/todo_id"
+    title:
+      type: string
+    due_date:
+      type: string
+      description: ISO 8601 date format
+    completed:
+      type: boolean
+todos:
+  type: array
+  items:
+    $ref: "#/todo_surface"

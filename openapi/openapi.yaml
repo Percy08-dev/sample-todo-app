@@ -1,0 +1,16 @@
+openapi: 3.0.3
+info:
+  title: goto project
+  version: 0.1.0
+  description: goto project internal api
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: http://localhost:8080
+paths:
+  /todo/{todo_id}:
+    $ref: "./paths/todo.yaml#/todo_todo_id"
+  /todo:
+    $ref: "./paths/todo.yaml#/todo"
+

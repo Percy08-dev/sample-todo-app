@@ -1,0 +1,139 @@
+todo_todo_id:
+  get:
+    summary: Get a todo by ID
+    operationId: getTodoById
+    parameters:
+      - name: todo_id
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      200:
+        description: Todo retrieved successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/todo.yaml#/todo"
+      404:
+        description: Todo not found
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/ErrorResponse.yaml#/ErrorResponse"
+      500:
+        description: Internal server error
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/ErrorResponse.yaml#/ErrorResponse"
+  put:
+    summary: Update a todo by ID
+    operationId: updateTodoById
+    parameters:
+      - name: todo_id
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../schemas/todo.yaml#/todo"
+    responses:
+      200:
+        description: Todo updated successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/todo.yaml#/todo"
+      400:
+        description: Bad request
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/ErrorResponse.yaml#/ErrorResponse"
+      404:
+        description: Todo not found
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/ErrorResponse.yaml#/ErrorResponse"
+      500:
+        description: Internal server error
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/ErrorResponse.yaml#/ErrorResponse"
+  delete:
+    summary: Delete a todo by ID
+    operationId: deleteTodoById
+    parameters:
+      - name: todo_id
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      204:
+        description: Todo deleted successfully
+      404:
+        description: Todo not found
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/ErrorResponse.yaml#/ErrorResponse"
+      500:
+        description: Internal server error
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/ErrorResponse.yaml#/ErrorResponse"
+todo:
+  get:
+    summary: Get all todos
+    operationId: getAllTodos
+    responses:
+      200:
+        description: List of todos retrieved successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/todo.yaml#/todos"
+      500:
+        description: Internal server error
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/ErrorResponse.yaml#/ErrorResponse"
+  post:
+    summary: Create a new todo
+    operationId: createTodo
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../schemas/todo.yaml#/todo"
+    responses:
+      201:
+        description: Todo created successfully
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/todo.yaml#/todo_id"
+      400:
+        description: Bad request
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/ErrorResponse.yaml#/ErrorResponse"
+      500:
+        description: Internal server error
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/ErrorResponse.yaml#/ErrorResponse"
+
